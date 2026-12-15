@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>Agenda oficial | Solicitud de cita</title>
+<style>
+:root{--bg:#f4f0e9;--ink:#20212a;--gold:#d7b76b;--muted:#777;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#f4f0e9,#e8e0d4);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);padding:24px 14px;min-height:100vh}
+main{max-width:520px;margin:0 auto}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 16px 45px #29231b20}
+.hero{background:#171923;color:white;text-align:center;padding:32px 24px 28px}
+.eyebrow{color:var(--gold);font-size:.76rem;letter-spacing:.18em;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,8vw,3rem);line-height:1.05;margin:13px 0}
+.hero p{color:#e3e0da;line-height:1.55;margin:12px auto 0;max-width:370px}
+.stamp{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:7px 12px;border-radius:99px;font-size:.72rem;letter-spacing:.1em;margin-top:20px}
+.content{padding:25px}
+h2{font-family:Georgia,serif;font-size:1.45rem;margin:0 0 8px}
+.intro{color:#686868;line-height:1.5;margin:0 0 20px;font-size:.94rem}
+label{display:block;font-weight:700;font-size:.88rem;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d9d4cc;border-radius:11px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #d7b76b;outline-offset:1px}
+textarea{min-height:80px;resize:vertical}
+button{width:100%;border:0;border-radius:12px;background:#171923;color:#fff;padding:15px;font-weight:800;font-size:1rem;margin-top:22px;cursor:pointer}
+button:hover{background:#303342}
+.fine{font-size:.78rem;color:#85817b;text-align:center;line-height:1.5;margin:16px 4px 0}
+#result{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#f7f1e3;border:1px solid #e5d5ae}
+#result h3{font-family:Georgia,serif;margin:0 0 8px}
+#result p{line-height:1.5;margin:0}
+footer{text-align:center;color:#777;font-size:.75rem;padding:18px}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+<header class="hero">
+<div class="eyebrow">HERMAN'S DATING OFFICE</div>
+<h1>¿Quieres<br>salir conmigo?</h1>
+<p>Las citas requieren reserva previa. Debido a la alta demanda, toda persona interesada deberá solicitar turno.</p>
+<div class="stamp">AGENDA OFICIAL · CUPOS LIMITADOS</div>
+</header>
+<div class="content">
+<h2>Solicitud de cita</h2>
+<p class="intro">Completá el formulario. Tu solicitud será evaluada por el departamento correspondiente (yo). 😎</p>
+<form id="booking">
+<label for="name">Nombre de la persona interesada</label>
+<input id="name" name="name" placeholder="Tu nombre" required maxlength="60">
+<label for="date">Fecha solicitada</label>
+<input id="date" name="date" type="date" required>
+<label for="time">Horario preferido</label>
+<select id="time" name="time" required>
+<option value="">Elegí un horario</option>
+<option>Matutino (si logro levantarme)</option>
+<option>Por la tarde</option>
+<option>Por la noche</option>
+<option>Horario a convenir</option>
+</select>
+<label for="plan">Tipo de cita</label>
+<select id="plan" name="plan" required>
+<option value="">Seleccioná tu propuesta</option>
+<option>☕ Café y buena charla</option>
+<option>🍽️ Cena y conversación</option>
+<option>🌙 Salida nocturna</option>
+<option>❤️ Tiempo exclusivo conmigo</option>
+<option>🎲 Sorprendeme</option>
+</select>
+<label for="message">¿Algo que deba saber antes de aprobarte?</label>
+<textarea id="message" name="message" placeholder="Tu mejor argumento..."></textarea>
+<button type="submit">📩 Solicitar mi cita</button>
+</form>
+<div id="result" role="status" aria-live="polite">
+<h3>¡Solicitud recibida! 😂</h3>
+<p id="confirmation"></p>
+<p style="margin-top:10px"><strong>Estado:</strong> Pendiente de evaluación. La dirección se reserva el derecho de aceptar, rechazar o pedir una segunda entrevista.</p>
+</div>
+<p class="fine">Enviar esta solicitud no garantiza una cita. La decisión final depende exclusivamente de la disponibilidad y del buen humor de Herman.</p>
+</div>
+</section>
+<footer>© Herman's Dating Office · Departamento de asuntos sentimentales</footer>
+</main>
+<script>
+const dateInput=document.getElementById('date');
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateInput.min=localToday;
+document.getElementById('booking').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const date=dateInput.value.split('-').reverse().join('/');
+ const time=document.getElementById('time').value;
+ const plan=document.getElementById('plan').value;
+ document.getElementById('confirmation').textContent=` ${name}, registramos tu solicitud para el ${date}, en horario ${time.toLowerCase()}, con el plan: ${plan}. En breve recibirás una respuesta (si el comité no está durmiendo).`;
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
